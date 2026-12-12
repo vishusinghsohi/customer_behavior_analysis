@@ -4,7 +4,7 @@
 
 **Tech stack:** R · Python · PostgreSQL · Power BI · dplyr · ggplot2 · ranger · R Markdown
 
-[Verified results](docs/r_analysis_results.md) · [R source code](r_analysis/) · [Successful execution and report](https://github.com/vishusinghsohi/customer_behavior_analysis/actions/runs/48932058578)
+[Business recommendations & decision brief](docs/business_recommendations.md) · [Verified results](docs/r_analysis_results.md) · [R source code](r_analysis/) · [Successful execution and report](https://github.com/vishusinghsohi/customer_behavior_analysis/actions/runs/48932058578)
 
 ## What this project does
 
@@ -45,6 +45,16 @@ There are **37 missing review ratings**. The project fills them using the median
 
 The mean baseline was selected by training cross-validation; more complex models did not show meaningful predictive gains. See the [full verified findings](docs/r_analysis_results.md) for interpretation and reproducibility details.
 
+## Business recommendations and decision-making
+
+| Evidence | Proposed decision |
+|---|---|
+| No significant subscriber spending difference | Test membership benefits through a controlled experiment rather than assume uplift |
+| Two shopping-frequency segments | Pilot loyalty and re-engagement campaigns with measurable KPIs |
+| No meaningful model gain over baseline | Do not deploy individual spending prediction; improve data first |
+
+Read the [management decision brief](docs/business_recommendations.md) for evidence, prioritized actions, KPI definitions, experiment design and decision gates. These actions are proposed, not implemented at a retailer.
+
 ## Architecture
 
 ```mermaid
@@ -60,6 +70,9 @@ flowchart LR
     F --> J[R Markdown report]
     G --> J
     I --> J
+    D --> K[Business recommendations and decision brief]
+    J --> K
+    K --> L[Proposed experiments and KPI monitoring]
 ```
 
 ## Project files
@@ -71,6 +84,8 @@ flowchart LR
 | `customer_behavior_sql_queries.sql` | SQL questions and analysis queries |
 | `Customer_Behavior_Dashboard.pbix` | Interactive Power BI dashboard |
 | [`r_analysis/`](r_analysis/) | R statistical analysis, machine learning and reproducible report |
+| [`docs/r_analysis_results.md`](docs/r_analysis_results.md) | Verified statistical and model findings |
+| [`docs/business_recommendations.md`](docs/business_recommendations.md) | Management decisions, KPIs and experiment proposal |
 
 ## Run the analysis
 

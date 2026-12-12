@@ -54,6 +54,8 @@ Linear regression's tiny holdout improvement does not establish a meaningful adv
 
 ## Business recommendations
 
+See the [dedicated management decision brief](business_recommendations.md) for prioritized recommendations, KPIs, proposed experiment design and implementation gates.
+
 Use the segments to frame marketing experiments rather than to predict individual purchase values. Test whether subscriber benefits or re-engagement offers improve outcomes in a controlled experiment. Collect dated transactions and stronger pre-purchase attributes before developing retention or forecasting models. The existing Power BI dashboard remains the descriptive reporting interface; R outputs are separate.
 
 ## Reproduce
