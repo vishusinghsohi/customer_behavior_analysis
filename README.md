@@ -1,4 +1,10 @@
-# Customer Shopping Behavior Analysis
+# Customer Shopping Behavior Analysis & Predictive Modeling
+
+[![R analysis](https://github.com/vishusinghsohi/customer_behavior_analysis/actions/workflows/r-analysis.yml/badge.svg)](https://github.com/vishusinghsohi/customer_behavior_analysis/actions/workflows/r-analysis.yml)
+
+**Tech stack:** R · Python · PostgreSQL · Power BI · dplyr · ggplot2 · ranger · R Markdown
+
+[Verified results](docs/r_analysis_results.md) · [R source code](r_analysis/) · [Successful execution and report](https://github.com/vishusinghsohi/customer_behavior_analysis/actions/runs/48932058578)
 
 ## What this project does
 
@@ -24,9 +30,37 @@ There are **37 missing review ratings**. The project fills them using the median
 2. **Store the cleaned data** in a PostgreSQL database table named `customer`.
 3. **Analyze customer behavior** with SQL, including spending, discounts, ratings, shipping, subscriptions, repeat purchases, and popular products.
 4. **Explore the results** in an interactive Power BI dashboard.
-5. **Share recommendations** in the PDF report and presentation.
+5. **Run statistical and predictive analysis** in R: hypothesis testing, K-means, cross-validation and held-out model evaluation.
+6. **Share findings** through the Power BI dashboard and reproducible R Markdown report.
 
-The report recommends promoting subscriber benefits, rewarding repeat purchases, reviewing discount performance, featuring well-rated popular products, and tailoring marketing to customer groups and shipping preferences. See the dashboard for details; this README does not list verified numerical findings.
+## Verified R findings
+
+| Analysis | Result |
+|---|---|
+| Hypothesis testing | No test significant at 5% after Holm adjustment |
+| Customer segmentation | 2 clusters; silhouette 0.4433 |
+| Mean baseline | Holdout RMSE $23.01 |
+| Linear regression | Holdout RMSE $22.97, R² 0.0031 |
+| Random forest | Holdout RMSE $23.72, R² -0.0631 |
+
+The mean baseline was selected by training cross-validation; more complex models did not show meaningful predictive gains. See the [full verified findings](docs/r_analysis_results.md) for interpretation and reproducibility details.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Customer CSV] --> B[Python / Pandas]
+    B --> C[PostgreSQL / SQL]
+    C --> D[Power BI dashboard]
+    A --> E[R data preparation]
+    E --> F[EDA and hypothesis testing]
+    E --> G[K-means segmentation]
+    E --> H[Regression and random forest]
+    H --> I[Cross-validation and holdout evaluation]
+    F --> J[R Markdown report]
+    G --> J
+    I --> J
+```
 
 ## Project files
 
