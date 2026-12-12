@@ -1,0 +1,90 @@
+---
+title: "Customer Behavior | Statistical Analysis and Predictive Modeling"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE)
+o <- "outputs"
+read_result <- function(name) read.csv(file.path(o,name))
+show_table <- function(name) knitr::kable(read_result(name), digits=4)
+```
+
+## Data and business objective
+
+This extension uses the existing purchase CSV to investigate customer spending, identify descriptive shopping segments and assess whether purchase amounts can be predicted better than a simple mean baseline. Each row is a single observed purchase by a unique customer; no transaction history or purchase date is available.
+
+```{r quality}
+show_table("data_quality.csv")
+```
+
+## Exploratory analysis
+
+```{r eda}
+show_table("subscription_spend.csv")
+```
+```{r spending, out.width="90%"}
+knitr::include_graphics(file.path(o,c("spending_distribution.png","subscription_spending.png","age_spending.png")))
+```
+
+## Statistical inference
+
+The Welch t-test compares subscriber and non-subscriber mean spending; the Welch ANOVA compares age groups; the chi-square test examines association between repeat-buyer status and subscription. Holm correction controls multiplicity across these three exploratory tests. Confidence intervals are unadjusted. Statistical significance is not business significance.
+
+```{r tests}
+show_table("hypothesis_tests.csv")
+```
+```{r effects}
+show_table("effect_sizes.csv")
+```
+```{r overlap}
+show_table("group_overlap.csv")
+```
+
+Subscription, gender and discount groups have limited overlap. Unadjusted differences must not be interpreted as causal subscription or discount effects. The source's sampling process is unknown, so inference is conditional on the dataset and independence assumptions. Repeat-buyer status is a proxy based on reported previous purchases, not observed longitudinal retention.
+
+## Customer segmentation
+
+K-means uses standardized purchase amount, previous purchases and reported frequency. The number of clusters is selected from 2–6 by maximum mean silhouette. Segment IDs are arbitrary, and no external validation or evidence of stable future segments is available.
+
+```{r clusters}
+show_table("cluster_selection.csv")
+```
+```{r profiles}
+show_table("cluster_profiles.csv")
+```
+```{r clusterplots, out.width="90%"}
+knitr::include_graphics(file.path(o,c("cluster_selection.png","customer_segments.png")))
+```
+
+## Predictive modeling
+
+An 80/20 seeded split separates training and test records. Five-fold cross-validation on the training set selects among the mean baseline, linear regression and random forest. The models use age, previous purchases, frequency, category and season (assumed available before purchase); current purchase value is the target. Ratings, customer IDs, checkout attributes and outcome-derived cluster labels are excluded. The split is random, not temporal.
+
+```{r cv}
+show_table("cross_validation_summary.csv")
+```
+```{r test}
+show_table("holdout_metrics.csv")
+```
+```{r predplot, out.width="90%"}
+knitr::include_graphics(file.path(o,"holdout_predictions.png"))
+```
+
+```{r conclusion, results='asis'}
+m <- read_result("holdout_metrics.csv")
+winner <- m[m$selected_by_cv,]
+base <- m[m$model=="baseline",]
+cat(sprintf("The CV-selected model was **%s** with holdout RMSE **$%.2f**, compared with **$%.2f** for the mean baseline. ",winner$model,winner$rmse,base$rmse))
+if (winner$model=="baseline" || winner$rmse >= base$rmse) {
+  cat("There is no demonstrated improvement over the simple baseline for the selected model. Do not deploy it for individual purchase prediction.")
+} else {
+  cat("The selected model improved on the baseline in this holdout; external and temporal validation are still required before any operational use.")
+}
+```
+
+## Recommendations
+
+Use the descriptive segment profiles to generate hypotheses for marketing experiments rather than treating clusters as established customer personas. Collect dated transactions, richer pre-purchase attributes and representative samples before attempting retention, forecasting or causal discount analysis. Validate any model against a simple baseline and measure business value in a controlled test.

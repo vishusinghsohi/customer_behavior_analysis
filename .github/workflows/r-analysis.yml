@@ -1,0 +1,40 @@
+name: R analysis
+on:
+  push:
+    paths:
+      - 'r_analysis/**'
+      - 'customer_shopping_behavior.csv'
+      - '.github/workflows/r-analysis.yml'
+  pull_request:
+    paths:
+      - 'r_analysis/**'
+      - 'customer_shopping_behavior.csv'
+      - '.github/workflows/r-analysis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
+      - name: Install analysis dependencies
+        run: Rscript -e 'install.packages(c("dplyr","ggplot2","ranger","cluster","rmarkdown","knitr"))'
+      - name: Run complete R analysis
+        run: Rscript r_analysis/run.R
+      - name: Verify outputs
+        run: |
+          test -s r_analysis/outputs/customer_analysis_report.html
+          test -s r_analysis/outputs/holdout_metrics.csv
+          cat r_analysis/outputs/holdout_metrics.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: customer-r-analysis
+          path: r_analysis/outputs/
+          if-no-files-found: error

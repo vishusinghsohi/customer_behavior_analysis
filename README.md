@@ -2,7 +2,7 @@
 
 ## What this project does
 
-This project looks at **3,900 customer purchases** to help a retailer understand what customers buy and how they shop. It uses Python to prepare the data, PostgreSQL to answer business questions, and Power BI to show results in an interactive dashboard. A report and presentation summarize the findings.
+This project looks at **3,900 customer purchases** to help a retailer understand what customers buy and how they shop. It uses Python to prepare the data, PostgreSQL to answer business questions, and Power BI to show results in an interactive dashboard. An independent R workflow extends the descriptive analysis with statistical inference, customer segmentation and predictive modeling.
 
 **Main question:** How can a retailer use purchase data to improve customer engagement and make better marketing and product decisions?
 
@@ -26,7 +26,7 @@ There are **37 missing review ratings**. The project fills them using the median
 4. **Explore the results** in an interactive Power BI dashboard.
 5. **Share recommendations** in the PDF report and presentation.
 
-The report recommends promoting subscriber benefits, rewarding repeat purchases, reviewing discount performance, featuring well-rated popular products, and tailoring marketing to customer groups and shipping preferences. See the report and dashboard for details; this README does not list verified numerical findings.
+The report recommends promoting subscriber benefits, rewarding repeat purchases, reviewing discount performance, featuring well-rated popular products, and tailoring marketing to customer groups and shipping preferences. See the dashboard for details; this README does not list verified numerical findings.
 
 ## Project files
 
@@ -36,9 +36,7 @@ The report recommends promoting subscriber benefits, rewarding repeat purchases,
 | `Customer_Shopping_Behavior_Analysis.ipynb` | Data inspection, cleaning, feature creation, and database loading |
 | `customer_behavior_sql_queries.sql` | SQL questions and analysis queries |
 | `Customer_Behavior_Dashboard.pbix` | Interactive Power BI dashboard |
-| `Customer Shopping Behavior Analysis.pdf` | Written analysis and recommendations |
-| `Customer_Shopping_Behavior.pptx` | Stakeholder presentation |
-| `Business Problem  Document.pdf` | Project question and requirements |
+| [`r_analysis/`](r_analysis/) | R statistical analysis, machine learning and reproducible report |
 
 ## Run the analysis
 
@@ -90,9 +88,11 @@ The notebook writes the prepared data to a table called `customer`. Once it fini
 
 Open `Customer_Behavior_Dashboard.pbix` in Power BI Desktop. If Power BI asks for a PostgreSQL connection, update the data source settings and refresh the dashboard.
 
-### 5. Read the results
+### 5. Run the R data science extension
 
-Open the PDF report for the written analysis and recommendations. Use the presentation for a shorter stakeholder summary.
+See [R analysis instructions](r_analysis/README.md). Install R and the documented packages, then run `Rscript r_analysis/run.R` from the repository root. The workflow generates statistical tests, cluster profiles, cross-validation and holdout metrics, plots and an HTML report. [GitHub Actions](../../actions) provides the automated analysis and downloadable outputs when a run succeeds.
+
+The R workflow uses the original CSV independently of Python and PostgreSQL; the existing Power BI dashboard is not changed. Statistical associations are not causal, and model performance must be assessed against a mean baseline.
 
 ## Important limits
 
